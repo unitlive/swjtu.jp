@@ -262,33 +262,51 @@
                 const config = await response.json();
                 const events = config.events;
 
+                // date の解析：
+                //   "YYYY-MM-DD" 形式 → "YYYY年M月D日" に整形して表示
+                //   それ以外（例：「2026年12月某日」）→ そのまま表示
+                //   年・月・日は文字列中の数字から取り出し、グループ化と並び替えに使う（不明な部分は0扱い）
+                function parseEventDate(raw) {
+                    const text = String(raw || '').trim();
+                    const iso = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+                    if (iso) {
+                        const [y, m, d] = iso.slice(1).map(Number);
+                        return { year: String(y), label: `${y}年${m}月${d}日`, key: y * 10000 + m * 100 + d };
+                    }
+                    const nums = (text.match(/\d+/g) || []).map(Number);
+                    const yIdx = nums.findIndex(n => n >= 1000);
+                    if (yIdx < 0) return { year: '其他', label: text, key: -1 };
+                    const y = nums[yIdx], m = nums[yIdx + 1] || 0, d = nums[yIdx + 2] || 0;
+                    return { year: String(y), label: text, key: y * 10000 + m * 100 + d };
+                }
+                events.forEach(event => { event._date = parseEventDate(event.date); });
+
                 // 年ごとにグループ化
                 const eventsByYear = {};
                 events.forEach(event => {
-                    const year = event.date.split('-')[0];
+                    const year = event._date.year;
                     if (!eventsByYear[year]) eventsByYear[year] = [];
                     eventsByYear[year].push(event);
                 });
 
                 // 年を降順でソート
-                const sortedYears = Object.keys(eventsByYear).sort((a, b) => b - a);
+                const sortedYears = Object.keys(eventsByYear).sort((a, b) => (Number(b) || -1) - (Number(a) || -1));
                 const container = document.getElementById('dynamic-gallery-container');
 
                 for (const year of sortedYears) {
                     const section = document.createElement('section');
                     section.className = 'gallery-year-section';
                     section.id = year;
-                    section.innerHTML = `<h3><i class="fas fa-calendar-alt"></i> ${year}年活动</h3>`;
+                    section.innerHTML = `<h3><i class="fas fa-calendar-alt"></i> ${year === '其他' ? '其他活动' : year + '年活动'}</h3>`;
 
                     const grid = document.createElement('div');
                     grid.className = 'gallery-page-grid';
 
                     // イベントを日付順（新しい順）にソート
-                    const yearEvents = eventsByYear[year].sort((a, b) => new Date(b.date) - new Date(a.date));
+                    const yearEvents = eventsByYear[year].sort((a, b) => b._date.key - a._date.key);
 
                     for (const event of yearEvents) {
-                        const dateObj = new Date(event.date);
-                        const dateStr = `${dateObj.getFullYear()}年${dateObj.getMonth() + 1}月${dateObj.getDate()}日`;
+                        const dateStr = event._date.label;
 
                         const hasPhotos = event.images && event.images.length > 0;
                         const item = document.createElement('a');
