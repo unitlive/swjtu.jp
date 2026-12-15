@@ -25,15 +25,20 @@
             cursor: pointer;
             display: flex;
             align-items: flex-start;
-            justify-content: space-between;
+            justify-content: flex-start;
             gap: 10px;
             user-select: none;
+        }
+        .news-item h3 .newicon {
+            flex-shrink: 0;
+            margin: 4px 0 0;
         }
         .news-item h3:hover {
             opacity: 0.75;
         }
         .news-item h3 .toggle-icon {
             flex-shrink: 0;
+            margin-left: auto;
             font-size: 0.75em;
             margin-top: 4px;
             color: #888;
