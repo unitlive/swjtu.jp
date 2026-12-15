@@ -1,6 +1,24 @@
 {
     "events": [
         {
+            "id": "yearend2026",
+            "folder": "0261213_2026年联合忘年会",
+            "title": "2026年联合忘年会",
+            "date": "2026-12-13",
+            "description": "西南交通大学日本校友会主办、交通大学日本校友会联盟协办，于东京秋叶原举行。各交通大学在日校友及兄弟院校嘉宾40余人欢聚一堂，共叙校友情谊，迎接新年。",
+            "reportUrl": "news.html#yearend2026",
+            "images": [
+                "pic(1).jpg", "pic(2).jpg", "pic(3).jpg", "pic(4).jpg",
+                "pic(5).jpg", "pic(6).jpg", "pic(7).jpg", "pic(8).jpg",
+                "pic(9).jpg", "pic(10).jpg", "pic(11).jpg", "pic(12).jpg",
+                "pic(13).jpg", "pic(14).jpg", "pic(15).jpg", "pic(16).jpg",
+                "pic(17).jpg", "pic(18).jpg", "pic(19).jpg", "pic(20).jpg",
+                "pic(21).jpg", "pic(22).jpg", "pic(23).jpg", "pic(24).jpg",
+                "pic(25).jpg", "pic(26).jpg", "pic(27).jpg", "pic(28).jpg",
+                "pic(29).jpg", "pic(30).jpg", "pic(31).jpg"
+            ]
+        },
+        {
             "folder": "20260328_2026年春季赏樱会",
             "title": "2026年春季赏樱会",
             "date": "2026-03-28",
